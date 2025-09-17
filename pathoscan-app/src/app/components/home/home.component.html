@@ -1,0 +1,105 @@
+<div class="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-cyan-50 relative overflow-hidden dark:bg-transparent">
+  <!-- Animated Background Elements -->
+  <div class="absolute inset-0 overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-indigo-400 to-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+    <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse" style="animation-delay: 2s;"></div>
+    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-br from-pink-400 to-red-500 rounded-full mix-blend-multiply filter blur-xl opacity-10 animate-pulse" style="animation-delay: 4s;"></div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="relative z-10 container mx-auto px-4 py-16">
+    <!-- Hero Section -->
+    <div class="text-center mb-16 animate-fade-in dark:text-fuchsia-300">
+      <div class="inline-block p-2 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full mb-6 animate-bounce dark:bg-gradient-to-r dark:from-indigo-800 dark:to-purple-900">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+      </div>
+      
+      <h1 class="text-5xl md:text-7xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-600 bg-clip-text text-transparent mb-6 animate-slide-up dark:bg-gradient-to-r dark:from-fuchsia-300 dark:via-indigo-300 dark:to-purple-400">
+        Welcome to PathoScan
+      </h1>
+      
+      <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed animate-slide-up dark:text-fuchsia-200" style="animation-delay: 0.2s;">
+        Your intelligent health companion that matches symptoms to potential conditions using advanced algorithms
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12 animate-slide-up" style="animation-delay: 0.4s;">
+        <a routerLink="/symptoms" 
+           class="group relative px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold rounded-full text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 overflow-hidden dark:from-indigo-800 dark:to-purple-900">
+          <span class="relative z-10">Get Started Now</span>
+          <div class="absolute inset-0 bg-gradient-to-r from-purple-600 to-indigo-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300 dark:from-purple-900 dark:to-indigo-900"></div>
+        </a>
+        
+        <a routerLink="/about" 
+           class="px-8 py-4 border-2 border-indigo-600 text-indigo-600 font-semibold rounded-full text-lg hover:bg-indigo-600 hover:text-white transition-colors duration-300 dark:border-purple-400 dark:text-purple-200 dark:hover:bg-purple-800 dark:hover:text-white">
+          Learn More
+        </a>
+      </div>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="grid md:grid-cols-3 gap-8 mb-16">
+      <div class="group bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-500 animate-slide-up dark:bg-indigo-950 dark:text-purple-100" style="animation-delay: 0.6s;">
+        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-4 dark:text-indigo-200">Smart Symptom Analysis</h3>
+        <p class="text-gray-600 leading-relaxed dark:text-purple-200">Select from a comprehensive list of symptoms and let our advanced algorithm analyze potential matches with high accuracy.</p>
+      </div>
+
+      <div class="group bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-500 animate-slide-up dark:bg-indigo-950 dark:text-purple-100" style="animation-delay: 0.8s;">
+        <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-4 dark:text-indigo-200">Instant Results</h3>
+        <p class="text-gray-600 leading-relaxed dark:text-purple-200">Get immediate feedback with confidence scores and detailed descriptions for each potential condition.</p>
+      </div>
+
+      <div class="group bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-500 animate-slide-up dark:bg-indigo-950 dark:text-purple-100" style="animation-delay: 1s;">
+        <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-4 dark:text-indigo-200">Privacy & Security</h3>
+        <p class="text-gray-600 leading-relaxed dark:text-purple-200">Your health information is processed securely with no data storage, ensuring complete privacy protection.</p>
+      </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="bg-white/60 backdrop-blur-sm rounded-2xl p-8 shadow-lg animate-slide-up dark:bg-indigo-900/80 dark:text-purple-100" style="animation-delay: 1.2s;">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="group">
+          <div class="text-3xl md:text-4xl font-bold text-indigo-600 mb-2 group-hover:scale-110 transition-transform duration-300 dark:text-indigo-300">100+</div>
+          <div class="text-gray-600 dark:text-cyan-200">Symptoms</div>
+        </div>
+        <div class="group">
+          <div class="text-3xl md:text-4xl font-bold text-purple-600 mb-2 group-hover:scale-110 transition-transform duration-300 dark:text-fuchsia-300">50+</div>
+          <div class="text-gray-600 dark:text-purple-200">Conditions</div>
+        </div>
+        <div class="group">
+          <div class="text-3xl md:text-4xl font-bold text-cyan-600 mb-2 group-hover:scale-110 transition-transform duration-300 dark:text-cyan-300">95%</div>
+          <div class="text-gray-600 dark:text-cyan-200">Accuracy</div>
+        </div>
+        <div class="group">
+          <div class="text-3xl md:text-4xl font-bold text-green-600 mb-2 group-hover:scale-110 transition-transform duration-300 dark:text-green-300">24/7</div>
+          <div class="text-gray-600 dark:text-green-200">Available</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="mt-12 text-center animate-fade-in dark:text-purple-200" style="animation-delay: 1.4s;">
+      <div class="inline-block bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-lg dark:bg-purple-900/80 dark:border-purple-400">
+        <p class="text-yellow-800 text-sm md:text-base dark:text-yellow-200">
+          <strong>Disclaimer:</strong> This tool is for educational purposes only and should not replace professional medical advice.
+        </p>
+      </div>
+    </div>
+  </div>
+</div> 

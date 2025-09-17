@@ -1,0 +1,49 @@
+/* Base dark mode styles */
+html.dark, body.dark, .dark {
+  background-color: #18181b !important;
+  color: #f3f4f6 !important;
+  transition: background-color 0.3s, color 0.3s;
+  background-image: url('https://www.transparenttextures.com/patterns/stardust.png'), linear-gradient(135deg, #312e81 0%, #6d28d9 100%);
+  background-repeat: repeat;
+  background-size: auto, cover;
+}
+
+body.dark a, .dark a {
+  color: #a5b4fc;
+}
+
+body.dark .bg-white, .dark .bg-white {
+  background-color: #23232a !important;
+}
+
+body.dark .bg-gray-100, .dark .bg-gray-100 {
+  background-color: #23232a !important;
+}
+
+body.dark .text-gray-800, .dark .text-gray-800 {
+  color: #f3f4f6 !important;
+}
+
+body.dark .text-gray-600, .dark .text-gray-600 {
+  color: #d1d5db !important;
+}
+
+body.dark .shadow-lg, .dark .shadow-lg {
+  box-shadow: 0 4px 24px 0 rgba(0,0,0,0.7) !important;
+}
+
+/* Force dark mode on main container */
+html.dark main, 
+body.dark main, 
+.dark main {
+  background-color: transparent !important;
+}
+
+/* Ensure dark mode works on all pages */
+html.dark .min-h-screen,
+body.dark .min-h-screen,
+.dark .min-h-screen {
+  background-color: transparent !important;
+}
+
+/* Add more dark mode overrides as needed */ 

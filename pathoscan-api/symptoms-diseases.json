@@ -1,0 +1,92 @@
+{
+    "diseases": [
+      {
+        "name": "Common Cold",
+        "symptoms": ["runny_nose", "sneezing", "sore_throat", "cough", "headache", "congestion"],
+        "description": "The common cold is a viral infectious disease of the upper respiratory tract that primarily affects the respiratory mucosa of the nose, throat, sinuses, and larynx."
+      },
+      {
+        "name": "Influenza (Flu)",
+        "symptoms": ["fever", "cough", "sore_throat", "body_aches", "fatigue", "headache", "chills", "muscle_pain"],
+        "description": "Influenza, commonly known as 'the flu', is an infectious disease caused by an influenza virus."
+      },
+      {
+        "name": "Allergies",
+        "symptoms": ["sneezing", "runny_nose", "itchy_eyes", "rash", "congestion"],
+        "description": "Allergies are a number of conditions caused by hypersensitivity of the immune system to typically harmless substances in the environment."
+      },
+      {
+        "name": "COVID-19",
+        "symptoms": ["fever", "cough", "fatigue", "loss_of_taste_or_smell", "shortness_of_breath", "headache", "diarrhea", "nausea"],
+        "description": "Coronavirus disease 2019 (COVID-19) is a contagious disease caused by severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)."
+      },
+      {
+        "name": "Gastroenteritis (Stomach Flu)",
+        "symptoms": ["nausea", "vomiting", "diarrhea", "fever", "headache", "abdominal_pain"],
+        "description": "An intestinal infection marked by watery diarrhea, abdominal cramps, nausea or vomiting, and sometimes fever."
+      },
+      {
+        "name": "Migraine",
+        "symptoms": ["headache", "nausea", "dizziness", "sensitivity_to_light"],
+        "description": "A type of headache that can cause severe throbbing pain or a pulsing sensation, usually on one side of the head."
+      },
+      {
+        "name": "Sinusitis",
+        "symptoms": ["headache", "runny_nose", "sore_throat", "fever", "congestion"],
+        "description": "A condition in which the cavities around the nasal passages (sinuses) become inflamed and swollen."
+      },
+      {
+        "name": "Dehydration",
+        "symptoms": ["dry_mouth", "lightheadedness", "fatigue", "constipation"],
+        "description": "Dehydration occurs when you use or lose more fluid than you take in, and your body doesn't have enough water to carry out normal functions."
+      },
+      {
+        "name": "Diabetes",
+        "symptoms": ["frequent_urination", "fatigue", "weight_loss", "blurred_vision", "dry_mouth"],
+        "description": "Diabetes is a chronic health condition that affects how your body turns food into energy, often leading to high blood sugar levels."
+      },
+      {
+        "name": "GERD (Acid Reflux)",
+        "symptoms": ["difficulty_swallowing", "chest_pain", "nausea", "dry_mouth"],
+        "description": "Gastroesophageal reflux disease (GERD) is a digestive disorder that affects the ring of muscle between your esophagus and stomach."
+      },
+      {
+        "name": "Constipation",
+        "symptoms": ["constipation", "abdominal_pain", "back_pain"],
+        "description": "Constipation is infrequent bowel movements or difficult passage of stools that persists for several weeks or longer."
+      }
+    ],
+    "symptoms": [
+      {"id": "runny_nose", "name": "Runny Nose"},
+      {"id": "sneezing", "name": "Sneezing"},
+      {"id": "sore_throat", "name": "Sore Throat"},
+      {"id": "cough", "name": "Cough"},
+      {"id": "fever", "name": "Fever"},
+      {"id": "body_aches", "name": "Body Aches"},
+      {"id": "fatigue", "name": "Fatigue"},
+      {"id": "itchy_eyes", "name": "Itchy Eyes"},
+      {"id": "rash", "name": "Rash"},
+      {"id": "loss_of_taste_or_smell", "name": "Loss of Taste or Smell"},
+      {"id": "shortness_of_breath", "name": "Shortness of Breath"},
+      {"id": "headache", "name": "Headache"},
+      {"id": "dizziness", "name": "Dizziness"},
+      {"id": "nausea", "name": "Nausea"},
+      {"id": "vomiting", "name": "Vomiting"},
+      {"id": "diarrhea", "name": "Diarrhea"},
+      {"id": "chills", "name": "Chills"},
+      {"id": "congestion", "name": "Congestion"},
+      {"id": "muscle_pain", "name": "Muscle Pain"},
+      {"id": "abdominal_pain", "name": "Abdominal Pain"},
+      {"id": "sensitivity_to_light", "name": "Sensitivity to Light"},
+      {"id": "dry_mouth", "name": "Dry Mouth"},
+      {"id": "lightheadedness", "name": "Lightheadedness"},
+      {"id": "frequent_urination", "name": "Frequent Urination"},
+      {"id": "weight_loss", "name": "Weight Loss"},
+      {"id": "blurred_vision", "name": "Blurred Vision"},
+      {"id": "difficulty_swallowing", "name": "Difficulty Swallowing"},
+      {"id": "chest_pain", "name": "Chest Pain"},
+      {"id": "constipation", "name": "Constipation"},
+      {"id": "back_pain", "name": "Back Pain"}
+    ]
+}
+  

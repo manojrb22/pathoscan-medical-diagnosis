@@ -1,0 +1,170 @@
+<div class="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 py-8 dark:bg-transparent">
+  <div class="container mx-auto px-4">
+    <!-- Header Section -->
+    <div class="text-center mb-12 animate-fade-in dark:text-purple-100">
+      <div class="inline-block p-3 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full mb-6 animate-bounce dark:bg-gradient-to-r dark:from-indigo-800 dark:to-purple-900">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+      </div>
+      
+      <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent mb-4 dark:bg-gradient-to-r dark:from-purple-300 dark:to-indigo-400">
+        Analysis Results
+      </h1>
+      
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto dark:text-purple-200">
+        Based on your symptoms, here are the potential conditions ranked by confidence level.
+      </p>
+    </div>
+
+    <!-- Results Content -->
+    <div *ngIf="results && results.length > 0; else noResults" class="max-w-4xl mx-auto">
+      <!-- Results Summary -->
+      <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 mb-8 shadow-lg animate-slide-up dark:bg-indigo-950 dark:text-purple-100">
+        <div class="flex flex-col sm:flex-row justify-between items-center">
+          <div class="text-center sm:text-left mb-4 sm:mb-0">
+            <h3 class="text-xl font-semibold text-gray-800 mb-2 dark:text-purple-100">Analysis Summary</h3>
+            <p class="text-gray-600 dark:text-purple-200">
+              Found <span class="text-2xl font-bold text-green-600 dark:text-green-300">{{ results.length }}</span> potential conditions
+            </p>
+          </div>
+          
+          <div class="flex gap-2">
+            <a routerLink="/symptoms" 
+               class="px-4 py-2 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+              ← Back to Symptoms
+            </a>
+            <a routerLink="/" 
+               class="px-4 py-2 bg-gradient-to-r from-green-600 to-emerald-600 text-white font-semibold rounded-lg hover:from-green-700 hover:to-emerald-700 transition-all duration-300">
+              New Analysis
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Doctor Warning -->
+      <div *ngIf="highConfidence" class="mb-6 p-4 bg-red-100 border-l-4 border-red-500 text-red-800 rounded animate-fade-in dark:bg-purple-900/80 dark:border-purple-400 dark:text-red-200">
+        <strong>Warning:</strong> Your symptoms strongly match a known condition. Please consult a doctor.
+      </div>
+      <!-- Download PDF Button -->
+      <div class="mb-6 text-right">
+        <button (click)="downloadPDF()" class="px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold rounded-lg shadow hover:from-purple-700 hover:to-indigo-700 transition-all dark:from-indigo-800 dark:to-purple-900">
+          Download PDF
+        </button>
+      </div>
+
+      <!-- Results List -->
+      <div class="space-y-6">
+        <div *ngFor="let result of results; let i = index" 
+             class="group bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-500 animate-slide-up cursor-pointer dark:bg-indigo-950 dark:text-purple-100"
+             [style.animation-delay]="(i * 0.2) + 's'"
+             (click)="openDiseaseDetails(result)">
+          
+          <!-- Condition Header -->
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
+            <div class="mb-4 sm:mb-0">
+              <h3 class="text-2xl font-bold text-gray-800 mb-2 group-hover:text-green-600 transition-colors">
+                {{ result.name }}
+              </h3>
+              <p class="text-gray-600 leading-relaxed max-w-2xl">
+                {{ result.description }}
+              </p>
+            </div>
+            
+            <!-- Confidence Badge -->
+            <div class="flex items-center">
+              <div class="text-right mr-4">
+                <div class="text-2xl font-bold" [ngClass]="getConfidenceColorClass(result.confidence) + ' dark:text-purple-100'">
+                  {{ result.confidence }}%
+                </div>
+                <div class="text-sm text-gray-500 dark:text-purple-200">Confidence</div>
+              </div>
+              
+              <!-- Confidence Icon -->
+              <div class="w-12 h-12 rounded-full flex items-center justify-center" 
+                   [ngClass]="getConfidenceIconClass(result.confidence)">
+                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path *ngIf="result.confidence > 75" fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                  <path *ngIf="result.confidence <= 75 && result.confidence > 50" fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                  <path *ngIf="result.confidence <= 50" fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Confidence Bar -->
+          <div class="mb-6">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-sm font-medium text-gray-700">Confidence Level</span>
+              <span class="text-sm text-gray-500">{{ result.confidence }}%</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+              <div class="h-3 rounded-full transition-all duration-1000 ease-out animate-progress"
+                   [ngClass]="getConfidenceColorClass(result.confidence)"
+                   [style.width.%]="result.confidence"
+                   [style.animation-delay]="(i * 0.3) + 's'">
+              </div>
+            </div>
+          </div>
+
+          <!-- Matched Symptoms -->
+          <div *ngIf="result.matchedSymptoms && result.matchedSymptoms.length > 0">
+            <h4 class="text-lg font-semibold text-gray-800 mb-3">Matched Symptoms:</h4>
+            <div class="flex flex-wrap gap-2">
+              <span *ngFor="let symptom of result.matchedSymptoms" 
+                    class="px-3 py-1 bg-green-100 text-green-800 text-sm font-medium rounded-full">
+                {{ getSymptomName(symptom) }}
+                <span *ngIf="getSymptomSeverity(symptom)">
+                  ({{ getSymptomSeverity(symptom) | titlecase }})
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="mt-12 bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-r-lg animate-fade-in dark:bg-purple-900/80 dark:border-purple-400 dark:text-purple-100" style="animation-delay: 1s;">
+        <div class="flex">
+          <svg class="w-6 h-6 text-yellow-400 mr-3 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+          </svg>
+          <div>
+            <h4 class="text-lg font-semibold text-yellow-800 mb-2">Important Disclaimer</h4>
+            <p class="text-yellow-700 text-sm leading-relaxed">
+              This analysis is for educational purposes only and should not replace professional medical advice. 
+              Always consult with a healthcare provider for proper diagnosis and treatment.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Results Template -->
+    <ng-template #noResults>
+      <div class="text-center py-20 animate-fade-in dark:text-purple-100">
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-12 shadow-lg max-w-md mx-auto dark:bg-indigo-950">
+          <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.47-.881-6.08-2.33"></path>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">No Results Found</h3>
+          <p class="text-gray-600 mb-8">
+            We couldn't find any conditions matching your symptoms. Please try selecting different symptoms or consult a healthcare professional.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a routerLink="/symptoms" 
+               class="px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold rounded-lg hover:from-indigo-700 hover:to-purple-700 transition-all duration-300">
+              Try Different Symptoms
+            </a>
+            <a routerLink="/" 
+               class="px-6 py-3 border-2 border-indigo-600 text-indigo-600 font-semibold rounded-lg hover:bg-indigo-600 hover:text-white transition-all duration-300">
+              Back to Home
+            </a>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</div> 
